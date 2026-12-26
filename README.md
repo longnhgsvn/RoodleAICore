@@ -9,6 +9,22 @@ The repository contains only the core LMS workspace: 21 Rust crates,
 `migrations_core/`, deployment helpers, and documentation. It does not include
 Moodle-derived schema, GPL H5P/CKEditor assets, or optional add-on crates.
 
+> **Scope note:** this repository is the **core only**. It does **not** include
+> the production UI or any extended/additional features built on top of the
+> core (those live outside this repository and are not part of the MIT-licensed
+> core codebase). The Askama templates under `crates/roodle-views-*` and the
+> route crates are minimal server-rendered reference views for development and
+> API verification, not the product UI.
+
+## Live UI demo
+
+A UI demo running on top of the core is available at:
+<https://roodleaicore.chuyendoiso145.com/>
+
+The demo showcases the UI and added features layered over Roodle Core LMS. It
+is provided for demonstration only and is not part of the core source code in
+this repository.
+
 ## Features
 
 - **Identity and access**: organizations, users, roles, capabilities, cohorts,
