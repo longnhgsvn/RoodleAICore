@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <p><a href="{{ course_url }}">← {{ course_title }}</a></p>
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ ui.t("ui.assessment.assignment") }}</p>
+      <h1>{{ title }}</h1>
+    </div>
+    <span class="badge">{{ ui.t("ui.assessment.assignment") }} #{{ activity_id }}</span>
+  </section>
+
+  <section class="panel">
+    <p class="meta">{{ ui.t("ui.assessment.due") }} {{ due_label }} · {{ ui.t("ui.assessment.cutoff") }} {{ cutoff_label }}</p>
+    <p class="meta">{{ ui.t("ui.assessment.max_submissions") }} {% if max_attempts == 0 %}{{ ui.t("ui.common.unlimited") }}{% else %}{{ max_attempts }}{% endif %} · {{ ui.t("ui.assessment.submission_types") }} {{ submission_types_label }}</p>
+  </section>
+
+  {% if can_submit %}
+    <section class="panel">
+      <h2>{{ ui.t("ui.assignment.submit_heading") }}</h2>
+      <form class="stack" method="post" action="{{ action_submit }}">
+        {% include "partials/csrf_field.html" %}
+        <div>
+          <label for="submission-text">{{ ui.t("ui.assignment.submission_text") }}</label>
+          <textarea id="submission-text" name="text_content">{{ text_input }}</textarea>
+        </div>
+        <div>
+          <button type="submit">{{ ui.t("ui.common.submit") }}</button>
+        </div>
+      </form>
+      <form class="inline" method="post" action="{{ action_draft }}">
+        {% include "partials/csrf_field.html" %}
+        <input type="hidden" name="text_content" value="{{ text_input }}">
+        <button class="secondary" type="submit">{{ ui.t("ui.assignment.save_draft") }}</button>
+      </form>
+    </section>
+  {% endif %}
+
+  {% if can_manage %}
+    <section class="panel">
+      <h2>{{ ui.t("ui.assignment.grade_heading") }}</h2>
+      <form class="inline" method="post" action="{{ grade_action }}">
+        {% include "partials/csrf_field.html" %}
+        <input type="hidden" name="activity_id" value="{{ activity_id }}">
+        <div>
+          <label for="grade-submission">{{ ui.t("ui.assignment.submission_id") }}</label>
+          <input class="small" id="grade-submission" type="number" name="submission_id" min="1" required>
+        </div>
+        <div>
+          <label for="grade-score">{{ ui.t("ui.assessment.score") }}</label>
+          <input class="small" id="grade-score" type="text" name="grade" required>
+        </div>
+        <div>
+          <label for="grade-feedback">{{ ui.t("ui.assessment.feedback") }}</label>
+          <input type="text" id="grade-feedback" name="feedback">
+        </div>
+        <button type="submit">{{ ui.t("ui.assignment.save_grade") }}</button>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

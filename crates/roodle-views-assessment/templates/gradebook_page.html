@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <p><a href="{{ course_url }}">← {{ course_title }}</a></p>
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ ui.t("ui.gradebook.title") }}</p>
+      <h1>{{ course_title }}</h1>
+    </div>
+    <span class="badge">{{ audience_label }}</span>
+  </section>
+
+  {% if items.is_empty() %}
+    <p class="empty">{{ ui.t("ui.gradebook.empty") }}</p>
+  {% else %}
+    <section class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ ui.t("ui.gradebook.student") }}</th>
+            {% for item in items %}<th scope="col">{{ item.name }}{% if !item.max_points.is_empty() %} (/{{ item.max_points }}){% endif %}{% if item.hidden %} {{ ui.t("ui.common.hidden") }}{% endif %}</th>{% endfor %}
+            <th scope="col">{{ ui.t("ui.gradebook.final") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>{{ row.user_label }}</td>
+              {% for cell in row.cells %}
+                <td>
+                  {% if can_manage %}
+                    <form class="inline" method="post" action="{{ grade_action }}">
+                      {% include "partials/csrf_field.html" %}
+                      <input type="hidden" name="grade_item_id" value="{{ cell.item_id }}">
+                      <input type="hidden" name="user_id" value="{{ row.user_id }}">
+                      {% if cell.has_grade %}<input type="hidden" name="expected_version" value="{{ cell.version }}">{% endif %}
+                      <input class="small" type="text" name="score" value="{{ cell.score_input }}" aria-label="{{ ui.t("ui.assessment.score") }}">
+                      <input type="text" name="reason" placeholder="{{ ui.t("ui.gradebook.reason") }}" aria-label="{{ ui.t("ui.gradebook.reason") }}">
+                      <button class="secondary" type="submit">{{ ui.t("ui.common.save") }}</button>
+                    </form>
+                    {% if cell.has_grade %}<span class="muted">{{ cell.display }}</span>{% endif %}
+                  {% else %}
+                    {{ cell.display }}
+                  {% endif %}
+                </td>
+              {% endfor %}
+              <td>{{ row.final_score }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% endif %}
+{% endblock %}

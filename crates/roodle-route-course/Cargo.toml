@@ -1,0 +1,36 @@
+[package]
+name = "roodle-route-course"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Tầng route miền khóa học: REST /api/v1 cho category, course, section (handler không SQL)."
+
+# ADR 0001 (R6): route-course chỉ phụ thuộc roodle-core, roodle-http-common,
+# roodle-course và views-course/common. Không gọi SQL trong handler: mọi thao
+# tác đi qua `roodle_course::CourseService`; xác thực đi qua port
+# `CourseAuthProvider` do composition root (roodle-server) hoặc test cung cấp
+# (route không phụ thuộc chéo route khác / roodle-identity ở tầng runtime).
+[dependencies]
+ammonia.workspace = true
+askama.workspace = true
+axum.workspace = true
+chrono.workspace = true
+roodle-core.workspace = true
+roodle-course.workspace = true
+roodle-views-course.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+hex.workspace = true
+roodle-db.workspace = true
+roodle-identity.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tower = { workspace = true, features = ["util"] }
+roodle-route-identity.workspace = true
+serde_yaml.workspace = true

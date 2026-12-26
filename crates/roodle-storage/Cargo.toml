@@ -1,0 +1,24 @@
+[package]
+name = "roodle-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Hạ tầng lưu trữ file core LMS: port BlobStore object-safe, LocalBlobStore, upload/download có kiểm quyền và scan_status hook."
+
+# ADR 0001 (R5): crate hạ tầng chỉ phụ thuộc nội bộ `roodle-core`.
+# Không dùng axum/askama: router HTTP (roodle-route-content) gọi FileService và
+# tự stream response; không có ServeDir public cho file riêng tư.
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+hex.workspace = true
+roodle-core.workspace = true
+serde.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+roodle-db.workspace = true

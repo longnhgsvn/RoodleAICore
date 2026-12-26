@@ -1,0 +1,121 @@
+[workspace]
+members = [
+    "crates/roodle-core",
+    "crates/roodle-db",
+    "crates/roodle-identity",
+    "crates/roodle-course",
+    "crates/roodle-content",
+    "crates/roodle-assessment",
+    "crates/roodle-engagement",
+    "crates/roodle-reporting",
+    "crates/roodle-storage",
+    "crates/roodle-storage-s3",
+    "crates/roodle-jobs",
+    "crates/roodle-worker",
+    "crates/roodle-core-server",
+    "crates/roodle-route-identity",
+    "crates/roodle-route-course",
+    "crates/roodle-route-assessment",
+    "crates/roodle-route-engagement",
+    "crates/roodle-route-admin-min",
+    "crates/roodle-views-course",
+    "crates/roodle-views-assessment",
+    "crates/roodle-views-engagement",
+]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+aho-corasick = "1"
+anyhow = "1"
+async-trait = "0.1"
+argon2 = "0.5"
+bcrypt = "0.17"
+pwhash = "1.0"
+ammonia = "4"
+askama = "0.14"
+axum = { version = "0.8", features = ["macros", "multipart"] }
+axum-extra = { version = "0.10", features = ["cookie"] }
+chrono = { version = "0.4", features = ["serde"] }
+csv = "1.3"
+crc32fast = "1.5"
+dotenvy = "0.15"
+futures-util = "0.3"
+flate2 = "1"
+form_urlencoded = "1"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+hex = "0.4"
+hmac = "0.12"
+jsonwebtoken = "9"
+log = "0.4"
+lopdf = { version = "0.42", default-features = false }
+md-5 = "0.10"
+mime_guess = "2"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["native-tls"] }
+roodle-core = { path = "crates/roodle-core" }
+roodle-db = { path = "crates/roodle-db" }
+roodle-identity = { path = "crates/roodle-identity" }
+roodle-course = { path = "crates/roodle-course" }
+roodle-content = { path = "crates/roodle-content" }
+roodle-assessment = { path = "crates/roodle-assessment" }
+roodle-storage = { path = "crates/roodle-storage" }
+roodle-storage-s3 = { path = "crates/roodle-storage-s3" }
+roodle-jobs = { path = "crates/roodle-jobs" }
+roodle-reporting = { path = "crates/roodle-reporting" }
+roodle-engagement = { path = "crates/roodle-engagement" }
+roodle-route-engagement = { path = "crates/roodle-route-engagement" }
+roodle-views-engagement = { path = "crates/roodle-views-engagement" }
+roodle-worker = { path = "crates/roodle-worker" }
+roodle-route-admin-min = { path = "crates/roodle-route-admin-min" }
+roodle-route-course = { path = "crates/roodle-route-course" }
+roodle-route-identity = { path = "crates/roodle-route-identity" }
+roodle-route-assessment = { path = "crates/roodle-route-assessment" }
+roodle-views-course = { path = "crates/roodle-views-course" }
+roodle-views-assessment = { path = "crates/roodle-views-assessment" }
+proptest = "1"
+roxmltree = "0.21"
+rust_decimal = { version = "1", default-features = false, features = ["std", "serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+sha2 = "0.10"
+similar = "2"
+sha1 = "0.10"
+# Disable unused drivers (mysql/sqlite) to reduce the dependency and advisory
+# surface: sqlx-mysql, sqlx-sqlite, rsa, and libsqlite3-sys stay out of the build.
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-native-tls", "postgres", "uuid", "chrono", "migrate", "json", "macros"] }
+thiserror = "2"
+time = "0.3"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["fs", "compression-gzip", "trace"] }
+ttf-parser = "0.25"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+utoipa = { version = "5", features = ["chrono"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+# Release defaults favor fast local iteration (no LTO, many codegen units).
+# Use `cargo build --profile prod` for optimized release builds.
+[profile.release]
+opt-level = 2
+lto = false
+codegen-units = 256
+strip = true
+
+[profile.prod]
+inherits = "release"
+lto = "thin"
+codegen-units = 16
+strip = true
+
+[profile.dev]
+debug = 0
+opt-level = 0

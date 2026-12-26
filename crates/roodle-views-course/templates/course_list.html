@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ ui.t("ui.course.eyebrow") }}</p>
+      <h1>{{ ui.t("ui.course.catalog") }}</h1>
+    </div>
+    <span class="muted">{{ total }} {{ ui.t("ui.course.count_unit") }}</span>
+  </section>
+
+  {% if courses.is_empty() %}
+    <p class="empty">{{ ui.t("ui.course.empty") }}</p>
+  {% else %}
+    <ul class="cards">
+      {% for c in courses %}
+        <li class="card">
+          <div class="card-top">
+            <span class="badge badge-{{ c.status }}">{{ c.status_label }}</span>
+            <span class="code">{{ c.code }}</span>
+          </div>
+          <h2><a href="{{ c.detail_url }}">{{ c.title }}</a></h2>
+          {% if !c.summary.is_empty() %}<p class="summary">{{ c.summary }}</p>{% endif %}
+          <p class="meta">{{ c.start_label }} – {{ c.end_label }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if !next_cursor.is_empty() %}
+    <p><a class="btn" href="/courses?cursor={{ next_cursor }}">{{ ui.t("ui.common.next_page") }}</a></p>
+  {% endif %}
+{% endblock %}

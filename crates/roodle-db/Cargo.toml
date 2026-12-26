@@ -1,0 +1,17 @@
+[package]
+name = "roodle-db"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Runner migration sqlx cho schema core roodle_* (migrations_core, nhúng compile-time, path cố định)."
+
+# Hạ tầng DB dùng chung cho service crate (ADR 0001 mục 3, R5): chỉ kéo sqlx,
+# không kéo axum/askama/tower-http và không phụ thuộc crate nội bộ nào.
+# Migration đã phát hành (migrations_core/000N_*.sql) KHÔNG được sửa; mọi thay
+# đổi schema là file mới additive + test fresh DB (tests/migrations.rs).
+[dependencies]
+sqlx.workspace = true
+
+[dev-dependencies]
+sha2.workspace = true
+tokio.workspace = true

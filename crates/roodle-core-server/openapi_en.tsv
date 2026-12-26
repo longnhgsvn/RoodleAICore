@@ -1,0 +1,431 @@
+REST /api/v1 cho core LMS Roodle (MIT, schema roodle_*): identity, course, enrollment, assessment, engagement. Lỗi trả application/problem+json; xác thực bằng session cookie hoặc API token Bearer. ||| REST /api/v1 for Roodle Core LMS (MIT, roodle_* schema): identity, course, enrollment, assessment, engagement. Errors use application/problem+json; authenticate with a session cookie or Bearer API token.
+`POST /api/v1/auth/login` — xác thực username/email + mật khẩu, tạo\nsession cookie `roodle_session`, trả CSRF token + thông tin người dùng. ||| `POST /api/v1/auth/login` — authenticate username/email + password, create a `roodle_session` cookie, and return the CSRF token and user info.
+`POST /api/v1/auth/logout` — hủy session hiện tại (cookie + CSRF) hoặc thu\nhồi API token đang dùng, xóa cookie. ||| `POST /api/v1/auth/logout` — revoke the current session (cookie + CSRF) or the API token in use, and clear the cookie.
+Phản hồi đăng nhập thành công (session nằm trong cookie `roodle_session`). ||| Successful login response (session stored in the `roodle_session` cookie).
+CSRF token của session (gửi qua header `X-CSRF-Token` khi mutation). ||| Session CSRF token (sent via the `X-CSRF-Token` header on mutations).
+Metadata phân trang offset cho danh sách identity (schema OpenAPI). ||| Offset pagination metadata for identity lists (OpenAPI schema).
+Body đăng nhập bằng username/email + mật khẩu trong một tổ chức. ||| Login body using username/email + password within an organization.
+Điểm theo từng item (cùng thứ tự `items`; null = chưa có điểm). ||| Scores per item (same order as `items`; null = not graded yet).
+Danh sách file id đính kèm (khi assignment cho `online_file`). ||| List of attached file IDs (when the assignment accepts `online_file`).
+Body tạo cấu hình assignment cho activity kind `assignment`. ||| Body for creating an assignment configuration for activity kind `assignment`.
+Thông điệp an toàn cho người dùng (bỏ khỏi JSON nếu `None`). ||| Safe user-facing message (omitted from JSON if `None`).
+Body sửa hạng mục điểm (thay toàn bộ cấu hình, có version). ||| Body for updating a grade item (replaces the full configuration, includes version).
+URI loại lỗi ổn định, ví dụ `urn:roodle:problem:not_found`. ||| Stable error type URI, for example `urn:roodle:problem:not_found`.
+Body sửa khóa học: `version` bắt buộc cho optimistic lock. ||| Body for updating a course: `version` is required for optimistic locking.
+Phương thức tổng hợp điểm (`highest|average|first|last`). ||| Grade aggregation method (`highest|average|first|last`).
+Version hiện tại nếu sửa điểm (`null`/vắng = tạo mới). ||| Current version when updating a grade (`null`/omitted = create new).
+DTO trả về cho người dùng (không có `password_hash`). ||| User response DTO (no `password_hash`).
+Loại nộp được chấp nhận (`online_text|online_file`). ||| Accepted submission types (`online_text|online_file`).
+Nội dung văn bản (khi assignment cho `online_text`). ||| Text content (when the assignment accepts `online_text`).
+Danh sách section theo khóa học (không phân trang). ||| List of sections for a course (not paginated).
+Body sửa người dùng (trường vắng mặt giữ nguyên). ||| Body for updating a user (omitted fields remain unchanged).
+Trạng thái (`pending|active|suspended|disabled`). ||| Status (`pending|active|suspended|disabled`).
+Username hoặc email (không phân biệt hoa thường). ||| Username or email (case-insensitive).
+Body tạo cấu hình quiz cho activity kind `quiz`. ||| Body for creating a quiz configuration for activity kind `quiz`.
+Cách tổng hợp (`sum|weighted_sum|mean|natural`). ||| Aggregation method (`sum|weighted_sum|mean|natural`).
+Lỗi theo từng trường (rỗng thì không serialize). ||| Per-field errors (not serialized when empty).
+Body sửa danh mục (trường vắng mặt giữ nguyên). ||| Body for updating a category (omitted fields remain unchanged).
+Response JSON object (null để xóa câu trả lời). ||| Response JSON object (null to clear the answer).
+Thân lỗi RFC 9457 (`application/problem+json`). ||| RFC 9457 error body (`application/problem+json`).
+Tổng hợp một category trong một dòng gradebook. ||| Category aggregate in one gradebook row.
+Lọc theo trạng thái (draft|published|archived) ||| Filter by status (draft|published|archived)
+Phiên bản hiện tại (dùng cho optimistic lock). ||| Current version (used for optimistic locking).
+Version lệch hoặc trạng thái không cho chuyển ||| Version mismatch or state does not allow transition
+Điểm thô (chuỗi thập phân, `0..=max_points`). ||| Raw score (decimal string, `0..=max_points`).
+Category (null = item không thuộc category). ||| Category (null = item is not in a category).
+DTO điểm của một học viên cho một hạng mục. ||| Student grade DTO for one grade item.
+Số bản ghi mỗi trang (1..=100, mặc định 20) ||| Records per page (1..=100, default 20)
+Trạng thái (`present|absent|late|excused`). ||| Status (`present|absent|late|excused`).
+Body nội dung bài nộp (lưu nháp hoặc nộp). ||| Submission body (save draft or submit).
+Body publish/archive: `version` bắt buộc. ||| Publish/archive body: `version` is required.
+DTO gradebook trả về cho teacher/student. ||| Gradebook DTO returned to teacher/student.
+Đăng nhập thành công (Set-Cookie session) ||| Login succeeded (sets session cookie)
+Phiên bản client đang thấy (lệch → 409). ||| Version visible to the client (mismatch → 409).
+Trạng thái (`draft|published|archived`). ||| Status (`draft|published|archived`).
+Số lần làm tối đa (0 = không giới hạn). ||| Maximum attempts (0 = unlimited).
+Activity kind `assignment` đã tồn tại. ||| Activity kind `assignment` already exists.
+Danh sách danh mục (cursor pagination) ||| List of categories (cursor pagination)
+Danh sách ghi danh (cursor pagination) ||| List of enrollments (cursor pagination)
+Danh sách khóa học (cursor pagination) ||| List of courses (cursor pagination)
+Số lần nộp tối đa; 0 = không giới hạn. ||| Maximum submissions; 0 = unlimited.
+Body ghi danh người học vào khóa học. ||| Body for enrolling a student in a course.
+Danh sách câu hỏi (thay thế toàn bộ). ||| List of questions (replaces all existing questions).
+Body gán danh sách câu hỏi cho quiz. ||| Body for assigning a question list to a quiz.
+DTO tổng hợp điểm danh một học viên. ||| Attendance summary DTO for one student.
+Loại điểm (`points|percent|letter`). ||| Grade type (`points|percent|letter`).
+Mô tả mới (chuỗi rỗng để xóa mô tả). ||| New description (empty string clears it).
+Thời điểm hết hạn session (RFC3339). ||| Session expiration time (RFC3339).
+Id câu hỏi trong `roodle_question`. ||| Question ID in `roodle_question`.
+Nguồn ghi danh (mặc định `manual`). ||| Enrollment source (default `manual`).
+Thay toàn bộ capability nếu có mặt. ||| Replaces all capabilities when provided.
+Thiết lập mở rộng dạng JSON object. ||| Extension settings as a JSON object.
+Trạng thái (null = chưa điểm danh). ||| Status (null = not recorded yet).
+Điểm tối đa (> 0, chuỗi thập phân). ||| Maximum score (> 0, decimal string).
+Điểm tối đa (chuỗi thập phân, > 0). ||| Maximum score (decimal string, > 0).
+Body lưu câu trả lời cho một slot. ||| Body for saving an answer for one slot.
+DTO một dòng điểm danh trong buổi. ||| Attendance row DTO in a session.
+Hạn chót cứng (RFC3339, tùy chọn). ||| Hard deadline (RFC3339, optional).
+Một dòng học viên trong gradebook. ||| One student row in the gradebook.
+Đối tượng xem (`teacher|student`). ||| Audience (`teacher|student`).
+Không tìm thấy khóa học/người học ||| Course/student not found
+Số học viên đang ghi danh active. ||| Number of actively enrolled students.
+Trọng số (>= 0, chuỗi thập phân). ||| Weight (>= 0, decimal string).
+Đã có attempt đang làm / hết lượt ||| An attempt is already in progress / no attempts left
+Body nhập/sửa điểm một học viên. ||| Body for entering/updating one student's grade.
+Dữ liệu không hợp lệ/buổi đã hủy ||| Invalid data / session cancelled
+Gradebook (teacher hoặc student) ||| Gradebook (teacher or student)
+Hạn nộp mềm (RFC3339, tùy chọn). ||| Soft due date (RFC3339, optional).
+Không tìm thấy activity/khóa học ||| Activity/course not found
+Không tìm thấy cohort/người dùng ||| Cohort/user not found
+Mật khẩu thô (tùy chọn cho SSO). ||| Raw password (optional for SSO).
+DTO báo cáo điểm danh khóa học. ||| Course attendance report DTO.
+DTO cấu hình assignment trả về. ||| Assignment configuration response DTO.
+Grade item liên kết (tùy chọn). ||| Linked grade item (optional).
+Số bản ghi mỗi trang (1..=100). ||| Records per page (1..=100).
+Version hiện tại client đã đọc. ||| Current version read by the client.
+Điểm cuối khóa học (phần trăm). ||| Final course grade (percentage).
+Điểm câu hỏi (chuỗi thập phân). ||| Question score (decimal string).
+Archetype (mặc định `custom`). ||| Archetype (default `custom`).
+DTO câu hỏi trong một attempt. ||| Question DTO in an attempt.
+Dữ liệu không hợp lệ / quá hạn ||| Invalid data / deadline exceeded
+Mã mới (chuỗi rỗng để xóa mã). ||| New code (empty string clears it).
+Điểm tối đa (chuỗi thập phân). ||| Maximum score (decimal string).
+Attempt không còn in_progress ||| Attempt is no longer in_progress
+Bản ghi điểm danh sau khi sửa ||| Attendance record after update
+Có mật khẩu cục bộ hay không. ||| Whether a local password is set.
+Event append-only của attempt ||| Append-only attempt event
+Kết thúc mới (`null` để xóa). ||| New end (`null` clears it).
+`limit` đã áp dụng (1..=100). ||| Applied `limit` (1..=100).
+Body thêm thành viên cohort. ||| Body for adding a cohort member.
+Body điểm danh một học viên. ||| Body for recording one student's attendance.
+Bắt đầu mới (`null` để xóa). ||| New start (`null` clears it).
+Kết thúc hiệu lực (RFC3339). ||| Effective end (RFC3339).
+Lọc theo trạng thái ghi danh ||| Filter by enrollment status
+Điểm cuối (chuỗi thập phân). ||| Final score (decimal string).
+Body sửa bản ghi điểm danh. ||| Body for updating an attendance record.
+Bắt đầu hiệu lực (RFC3339). ||| Effective start (RFC3339).
+Danh sách thành viên cohort ||| List of cohort members
+Không tìm thấy danh mục cha ||| Parent category not found
+Lỗi gắn với một trường DTO. ||| Error associated with a DTO field.
+Phiên bản client đang thấy. ||| Version visible to the client.
+Tham số phân trang đã dùng. ||| Pagination parameters that were applied.
+Tiêu đề ngắn theo loại lỗi. ||| Short title for the error type.
+Trạng thái không cho chuyển ||| State does not allow this transition
+Trọng số (chuỗi thập phân). ||| Weight (decimal string).
+Vượt giới hạn thử đăng nhập ||| Too many login attempts
+id bản ghi cuối trang trước ||| ID of the last record on the previous page
+Điểm thô (chuỗi thập phân). ||| Raw score (decimal string).
+Activity id của assignment ||| Assignment activity ID
+DTO một dòng lịch sử điểm. ||| Grade history row DTO.
+Giới hạn thời gian (giây). ||| Time limit (seconds).
+Mã lỗi ổn định (tuỳ chọn). ||| Stable error code (optional).
+Mô tả mới (`null` để xóa). ||| New description (`null` clears it).
+Phương thức tổng hợp điểm. ||| Grade aggregation method.
+Thông điệp cho người dùng. ||| User-facing message.
+Vai trò mẫu không xóa được ||| Default role cannot be deleted
+Version lệch hoặc trùng mã ||| Version mismatch or duplicate code
+Đã tạo cấu hình assignment ||| Assignment configuration created
+Đường dẫn request gây lỗi. ||| Request path that caused the error.
+DTO câu hỏi gán vào quiz. ||| Question DTO assigned to a quiz.
+Dữ liệu/ngày không hợp lệ ||| Invalid data/date
+Một câu hỏi gán vào quiz. ||| One question assigned to a quiz.
+Số hạng mục chưa có điểm. ||| Number of items without grades.
+Thiếu hoặc sai CSRF token ||| Missing or invalid CSRF token
+Thiếu quyền/chưa ghi danh ||| Forbidden / not enrolled
+Tỉ lệ tham gia phần trăm. ||| Participation rate percentage.
+Tỉ lệ tham gia toàn khóa. ||| Overall course participation rate.
+Vị trí bắt đầu (0-based). ||| Starting position (0-based).
+Body tạo buổi điểm danh. ||| Body for creating an attendance session.
+Câu hỏi quiz sau khi gán ||| Quiz question after assignment
+Câu hỏi/slot của attempt ||| Attempt question/slot
+Danh mục cha (tùy chọn). ||| Parent category (optional).
+Danh sách buổi điểm danh ||| List of attendance sessions
+Mã lỗi ứng dụng ổn định. ||| Stable application error code.
+Thứ tự (mặc định max+1). ||| Position (default max+1).
+Trang danh mục khóa học. ||| Course category page.
+Tên trường hoặc quy tắc. ||| Field name or rule.
+Vị trí bắt đầu (0-based) ||| Starting position (0-based)
+Body chấm điểm bài nộp. ||| Body for grading a submission.
+Body tạo category điểm. ||| Body for creating a grade category.
+Body tạo hạng mục điểm. ||| Body for creating a grade item.
+DTO trả về cho tổ chức. ||| Organization response DTO.
+DTO trả về cho vai trò. ||| Role response DTO.
+DTO điểm danh một buổi. ||| Attendance session DTO.
+Danh mục chứa khóa học. ||| Category containing the course.
+Hết lượt nộp / xung đột ||| No submissions left / conflict
+Không tìm thấy danh mục ||| Category not found
+Không tìm thấy khóa học ||| Course not found
+Sai thông tin đăng nhập ||| Invalid credentials
+Tổng hợp theo category. ||| Aggregation by category.
+Tổng hợp theo học viên. ||| Aggregation by student.
+Tổng số buổi không hủy. ||| Total non-cancelled sessions.
+Tổng số bản ghi nếu có. ||| Total record count when available.
+Đã có bản ghi điểm danh ||| Attendance record already exists
+DTO bản ghi điểm danh. ||| Attendance record DTO.
+DTO event của attempt. ||| Attempt event DTO.
+DTO trả về cho cohort. ||| Cohort response DTO.
+Ghi danh sau hành động ||| Enrollment after the action
+Người dùng sau khi sửa ||| User after update
+Cursor trang kế tiếp. ||| Next page cursor.
+Danh sách người dùng. ||| List of users.
+Không tìm thấy cohort ||| Cohort not found
+Lý do sửa (tùy chọn). ||| Reason for change (optional).
+Response không hợp lệ ||| Invalid response
+Sai chuyển trạng thái ||| Invalid state transition
+Thời điểm hoàn thành. ||| Completion time.
+Điểm (>= 0, hữu hạn). ||| Score (>= 0, finite).
+Đã ghi nhận điểm danh ||| Attendance recorded
+Đã tạo buổi điểm danh ||| Attendance session created
+Activity (tùy chọn). ||| Activity (optional).
+Activity id của quiz ||| Quiz activity ID
+Body tạo người dùng. ||| Body for creating a user.
+Category (tùy chọn). ||| Category (optional).
+DTO danh mục trả về. ||| Category response DTO.
+DTO ghi danh trả về. ||| Enrollment response DTO.
+DTO khóa học trả về. ||| Course response DTO.
+DTO một lần làm bài. ||| Quiz attempt DTO.
+Danh mục sau khi sửa ||| Category after update
+Danh sách người dùng ||| List of users
+Dữ liệu không hợp lệ ||| Invalid data
+Grade item gắn điểm. ||| Grade item associated with the grade.
+Grade item liên kết. ||| Linked grade item.
+Hạng mục sau khi sửa ||| Item after update
+Khóa học sau khi sửa ||| Course after update
+Khóa học đã xuất bản ||| Course published
+Nhận xét (tùy chọn). ||| Feedback (optional).
+Phần trăm `0..=100`. ||| Percentage `0..=100`.
+Số hạng mục có điểm. ||| Number of graded items.
+Thứ tự (mặc định 0). ||| Position (default 0).
+Trùng username/email ||| Duplicate username/email
+Vai trò còn được gán ||| Role is still assigned
+Xáo thứ tự lựa chọn. ||| Shuffle option order.
+Đã tạo cấu hình quiz ||| Quiz configuration created
+Đã tạo hạng mục điểm ||| Grade item created
+Các dòng điểm danh. ||| Attendance rows.
+Cấu hình assignment ||| Assignment configuration
+DTO buổi điểm danh. ||| Attendance session DTO.
+DTO bài nộp trả về. ||| Submission response DTO.
+DTO section trả về. ||| Section response DTO.
+Danh sách danh mục. ||| List of categories.
+Danh sách ghi danh. ||| List of enrollments.
+Danh sách khóa học. ||| List of courses.
+Ghi chú (tùy chọn). ||| Notes (optional).
+Khóa học đã lưu trữ ||| Course archived
+Kết thúc (RFC3339). ||| End (RFC3339).
+Loại nộp chấp nhận. ||| Accepted submission type.
+Section (tùy chọn). ||| Section (optional).
+Section sau khi sửa ||| Section after update
+Slot câu hỏi (>= 1) ||| Question slot (>= 1)
+Thời điểm cập nhật. ||| Updated time.
+Thời điểm ghi danh. ||| Enrolled time.
+Thời điểm thay đổi. ||| Changed time.
+Tổ chức sau khi sửa ||| Organization after update
+Tổng lượt tham gia. ||| Total participations.
+Vai trò sau khi sửa ||| Role after update
+Xáo thứ tự câu hỏi. ||| Shuffle question order.
+Body tạo danh mục. ||| Body for creating a category.
+Body tạo khóa học. ||| Body for creating a course.
+Bắt đầu (RFC3339). ||| Start (RFC3339).
+Cohort sau khi sửa ||| Cohort after update
+Câu trả lời đã lưu ||| Answer saved
+DTO hạng mục điểm. ||| Grade item DTO.
+Danh sách section. ||| List of sections.
+Danh sách tổ chức. ||| List of organizations.
+Danh sách vai trò. ||| List of roles.
+ID tổ chức/tenant. ||| Organization/tenant ID.
+Kết thúc hiệu lực. ||| Effective end.
+Lọc theo người học ||| Filter by student
+Người dùng đã khóa ||| User disabled
+Query không hợp lệ ||| Invalid query
+Số buổi không hủy. ||| Number of non-cancelled sessions.
+Số lần làm tối đa. ||| Maximum attempts.
+Số lần nộp tối đa. ||| Maximum submissions.
+Thiết lập mở rộng. ||| Extension settings.
+Tổng điểm các câu. ||| Total question score.
+Điểm danh một buổi ||| Attendance for a session
+Đã bắt đầu attempt ||| Attempt started
+Đã thêm thành viên ||| Member added
+Body sửa section. ||| Body for updating a section.
+Body sửa tổ chức. ||| Body for updating an organization.
+Body sửa vai trò. ||| Body for updating a role.
+Body tạo section. ||| Body for creating a section.
+Body tạo tổ chức. ||| Body for creating an organization.
+Body tạo vai trò. ||| Body for creating a role.
+Báo cáo điểm danh ||| Attendance report
+Bắt đầu hiệu lực. ||| Effective start.
+Có mặt hoặc muộn. ||| Present or late.
+Cấu hình mở rộng. ||| Extension configuration.
+Danh sách cohort. ||| List of cohorts.
+Danh sách section ||| List of sections
+Danh sách tổ chức ||| List of organizations
+Danh sách vai trò ||| List of roles
+ID buổi điểm danh ||| Attendance session ID
+JSON không hợp lệ ||| Invalid JSON
+Lọc theo danh mục ||| Filter by category
+Nội dung văn bản. ||| Text content.
+Trang người dùng. ||| User page.
+Trùng mã khóa học ||| Duplicate course code
+Tên hiển thị mới. ||| New display name.
+Điểm không hợp lệ ||| Invalid score
+Đã tạo người dùng ||| User created
+Ẩn khỏi học viên. ||| Hidden from students.
+Body sửa cohort. ||| Body for updating a cohort.
+Body tạo cohort. ||| Body for creating a cohort.
+Câu hỏi của quiz ||| Quiz questions
+Danh sách cohort ||| List of cohorts
+ID hạng mục điểm ||| Grade item ID
+Lần làm thứ mấy. ||| Attempt number.
+Người thực hiện. ||| Performed by.
+Trạng thái buổi. ||| Session status.
+Điểm sau khi ghi ||| Score after recording
+Đã bỏ thành viên ||| Member removed
+Đã là thành viên ||| Already a member
+Attempt đã chấm ||| Attempt graded
+Buổi điểm danh. ||| Attendance session.
+Bài nộp đã chấm ||| Submission graded
+Bản nháp đã lưu ||| Draft saved
+Mô tả tùy chọn. ||| Optional description.
+Người cập nhật. ||| Updated by.
+Người ghi nhận. ||| Recorded by.
+Người thay đổi. ||| Changed by.
+Thời điểm chấm. ||| Graded time.
+Trang khóa học. ||| Course page.
+Trùng shortname ||| Duplicate shortname
+Trạng thái mới. ||| New status.
+Đã tạo category ||| Grade category created
+Đã tạo danh mục ||| Category created
+Đã tạo khóa học ||| Course created
+Archetype mới. ||| New archetype.
+Attempt đã nộp ||| Attempt submitted
+Bài nộp đã trả ||| Submission returned
+Các dòng điểm. ||| Grade rows.
+File đính kèm. ||| Attached files.
+Hạn chót cứng. ||| Hard deadline.
+ID người dùng. ||| User ID.
+Khóa lạc quan. ||| Optimistic lock.
+Không tìm thấy ||| Not found
+Mã capability. ||| Capability code.
+Mã trạng thái. ||| Status code.
+Số buổi tối đa ||| Maximum sessions
+Số thành viên. ||| Number of members.
+Thời điểm nộp. ||| Submitted time.
+Thời điểm tạo. ||| Created time.
+Thứ tự (>= 0). ||| Position (>= 0).
+Trang tổ chức. ||| Organization page.
+Trang vai trò. ||| Role page.
+Tên đăng nhập. ||| Username.
+Điểm cuối mới. ||| New final score.
+Đã có ghi danh ||| Enrollment already exists
+Đã tạo section ||| Section created
+Đã tạo tổ chức ||| Organization created
+Đã tạo vai trò ||| Role created
+Đã xóa vai trò ||| Role deleted
+Attempt đã bỏ ||| Attempt abandoned
+Chưa xác thực ||| Unauthenticated
+Các category. ||| Grade categories.
+Các hạng mục. ||| Grade items.
+Cấu hình quiz ||| Quiz configuration
+Cập nhật lúc. ||| Updated at.
+Danh mục cha. ||| Parent category.
+Danh mục mới. ||| New category.
+Ghi nhận lúc. ||| Recorded at.
+Hiển thị mới. ||| New visibility.
+ID người dùng ||| User ID
+ID người học. ||| Student ID.
+Loại câu hỏi. ||| Question type.
+Mật khẩu mới. ||| New password.
+Mật khẩu thô. ||| Raw password.
+Settings mới. ||| New settings.
+Tiêu đề buổi. ||| Session title.
+Tên category. ||| Grade category name.
+Tên hiển thị. ||| Display name.
+Tên hạng mục. ||| Grade item name.
+Tổng bản ghi. ||| Total records.
+Xáo lựa chọn. ||| Shuffle options.
+Điểm cuối cũ. ||| Previous final score.
+Điểm thô mới. ||| New raw score.
+Đã tạo cohort ||| Cohort created
+Đã xóa cohort ||| Cohort deleted
+Ghi chú mới. ||| New notes.
+Hạn nộp mềm. ||| Soft due date.
+ID danh mục. ||| Category ID.
+ID hạng mục. ||| Item ID.
+ID khóa học. ||| Course ID.
+Lịch sử điểm ||| Grade history
+Mã khóa học. ||| Course code.
+Mã tùy chọn. ||| Optional code.
+Múi giờ mới. ||| New timezone.
+Tiêu đề mới. ||| New title.
+Trùng tên/mã ||| Duplicate name/code
+Version lệch ||| Version mismatch
+Xáo câu hỏi. ||| Shuffle questions.
+Điểm thô cũ. ||| Previous raw score.
+Điểm tối đa. ||| Maximum score.
+Đã đăng xuất ||| Logged out
+ID bài nộp. ||| Submission ID.
+ID danh mục ||| Category ID
+ID học viên ||| Student ID
+ID khóa học ||| Course ID
+ID tổ chức. ||| Organization ID.
+ID vai trò. ||| Role ID.
+Locale mới. ||| New locale.
+Loại event. ||| Event type.
+Mô tả ngắn. ||| Short description.
+Người chấm. ||| Grader.
+Thiếu quyền ||| Forbidden
+Thứ tự mới. ||| New position.
+Trùng email ||| Duplicate email
+Trạng thái. ||| Status.
+Tên cohort. ||| Cohort name.
+Đã ghi danh ||| Enrolled
+Chấm điểm. ||| Grade.
+Email mới. ||| New email.
+ID bài nộp ||| Submission ID
+ID tổ chức ||| Organization ID
+ID vai trò ||| Role ID
+Loại điểm. ||| Grade type.
+Người dùng ||| User
+Người làm. ||| Attempted by.
+Người nộp. ||| Submitted by.
+Người tạo. ||| Created by.
+Thời điểm. ||| Timestamp.
+Trùng slug ||| Duplicate slug
+Đã nộp bài ||| Submitted
+Chấm lúc. ||| Graded at.
+Hiển thị. ||| Visible.
+Học viên. ||| Student.
+Khóa học. ||| Course.
+Kết thúc. ||| Ends.
+Nhận xét. ||| Feedback.
+Slug mới. ||| New slug.
+Trọng số. ||| Weight.
+Bắt đầu. ||| Starts.
+Câu hỏi. ||| Question.
+Có phép. ||| Allowed.
+Danh mục ||| Category
+Ghi chú. ||| Notes.
+ID buổi. ||| Session ID.
+ID dòng. ||| Row ID.
+ID điểm. ||| Grade ID.
+Khóa học ||| Course
+Lần nộp. ||| Submission attempt.
+Múi giờ. ||| Timezone.
+Tiêu đề. ||| Title.
+Tên mới. ||| New name.
+Tạo lúc. ||| Created at.
+Tổ chức. ||| Organization.
+Bài nộp ||| Submission
+Có mặt. ||| Present.
+ID điểm ||| Grade ID
+Thứ tự. ||| Position.
+Tổ chức ||| Organization
+Vai trò ||| Role
+Lý do. ||| Reason.
+Mô tả. ||| Description.
+Nguồn. ||| Source.
+Muộn. ||| Late.
+Vắng. ||| Absent.
+Điểm. ||| Score.
+Nộp. ||| Submit.
+Tên. ||| Name.
+Mã. ||| Code.

@@ -1,0 +1,25 @@
+[package]
+name = "roodle-storage-s3"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Adapter S3 (SigV4) cho port BlobStore của roodle-storage; tùy chọn cho production, không bắt buộc core/server."
+
+# ADR 0001 (R5): crate hạ tầng chỉ phụ thuộc nội bộ `roodle-core` + port
+# `roodle-storage`. Core/server KHÔNG phụ thuộc crate này: local storage vẫn là
+# mặc định dev; production chọn S3 qua composition root bằng env.
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+hex.workspace = true
+hmac.workspace = true
+reqwest.workspace = true
+roodle-core.workspace = true
+roodle-storage.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true

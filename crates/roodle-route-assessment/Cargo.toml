@@ -1,0 +1,32 @@
+[package]
+name = "roodle-route-assessment"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Tầng route miền đánh giá: REST /api/v1 (assignments, gradebook, attendance, quizzes) + Askama reference UI; handler không SQL."
+
+# ADR 0001 (R6): route-assessment chỉ phụ thuộc roodle-core,
+# roodle-http-common (không bắt buộc), roodle-assessment, roodle-views-common,
+# roodle-views-assessment và thư viện web (axum/askama/utoipa). Không gọi SQL
+# trong handler: mọi thao tác đi qua service của `roodle-assessment`; xác thực
+# đi qua port `AssessmentAuthProvider` do composition root hoặc test cài đặt.
+[dependencies]
+askama.workspace = true
+axum.workspace = true
+chrono.workspace = true
+roodle-assessment.workspace = true
+roodle-core.workspace = true
+roodle-views-assessment.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+roodle-db.workspace = true
+roodle-identity.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tower = { workspace = true, features = ["util"] }

@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <p><a href="{{ course_url }}">← {{ course_title }}</a></p>
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ activity.kind_label }}</p>
+      <h1>{{ activity.title }}</h1>
+    </div>
+    <span class="muted">{{ activity.status_label }}{% if !activity.visible %} · {{ ui.t("ui.common.hidden") }}{% endif %}</span>
+  </section>
+
+  <section class="panel">
+    {% if !activity.body_html.is_empty() %}
+      <div class="rich-text">{{ activity.body_html|safe }}</div>
+    {% else if !activity.link_url.is_empty() %}
+      <p><a href="{{ activity.link_url }}" rel="noopener noreferrer">{{ activity.link_url }}</a></p>
+    {% else if !activity.intro.is_empty() %}
+      <p>{{ activity.intro }}</p>
+    {% else %}
+      <p class="muted">{{ ui.t("ui.content.no_display") }}</p>
+    {% endif %}
+
+    {% if !activity.chapters.is_empty() %}
+      <div>
+        {% for ch in activity.chapters %}
+          <details{% if ch.position == 1 %} open{% endif %}>
+            <summary>{{ ch.title }}</summary>
+            <div class="rich-text">{{ ch.body_html|safe }}</div>
+          </details>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <p class="meta">{{ ui.t("ui.content.updated") }} {{ activity.updated_label }}</p>
+  </section>
+
+  {% if can_manage %}
+    <section class="panel">
+      <h2>{{ ui.t("ui.content.edit") }}</h2>
+      <form class="stack" method="post" action="{{ form_action }}">
+        {% include "partials/csrf_field.html" %}
+        <input type="hidden" name="version" value="{{ version }}">
+        <div>
+          <label for="edit-title">{{ ui.t("ui.form.title") }}</label>
+          <input id="edit-title" type="text" name="title" maxlength="200" value="{{ title_input }}" required>
+        </div>
+        <div>
+          <label for="edit-body">{{ ui.t("ui.form.content") }}</label>
+          <textarea id="edit-body" name="content">{{ body_input }}</textarea>
+        </div>
+        <div>
+          <button type="submit">{{ ui.t("ui.form.save_content") }}</button>
+        </div>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

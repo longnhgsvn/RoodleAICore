@@ -1,0 +1,28 @@
+[package]
+name = "roodle-jobs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Nền tảng vận hành core LMS: outbox event typed, dispatcher retry/backoff, webhook public ký HMAC + delivery log (schema roodle_*)."
+
+# ADR 0001 (R5): crate hạ tầng chỉ phụ thuộc nội bộ `roodle-core`. Không kéo
+# axum/askama/tower-http. `reqwest` chỉ dùng để gửi webhook ra ngoài; test dùng
+# trait `WebhookTransport` để tiêm transport giả, không cần mạng.
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+hex.workspace = true
+hmac.workspace = true
+reqwest.workspace = true
+roodle-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+roodle-db.workspace = true

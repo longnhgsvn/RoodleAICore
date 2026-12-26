@@ -1,0 +1,31 @@
+[package]
+name = "roodle-route-engagement"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Tầng route miền tương tác: REST /api/v1 (notifications, calendar) + Askama reference UI; handler không SQL."
+
+# ADR 0001 (R6): route-engagement chỉ phụ thuộc roodle-core, roodle-engagement,
+# roodle-views-engagement và thư viện web (axum/askama/utoipa). Không gọi SQL
+# trong handler: mọi thao tác đi qua service của `roodle-engagement`; xác thực
+# qua port `EngagementAuthProvider` do composition root/test cài đặt.
+[dependencies]
+askama.workspace = true
+axum.workspace = true
+chrono.workspace = true
+roodle-core.workspace = true
+roodle-engagement.workspace = true
+roodle-views-engagement.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true
+roodle-db.workspace = true
+roodle-identity.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tower = { workspace = true, features = ["util"] }
+uuid.workspace = true

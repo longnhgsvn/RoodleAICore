@@ -1,0 +1,14 @@
+[package]
+name = "roodle-views-assessment"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Struct Askama reference UI cho miền đánh giá (view-model thuần, không SQL)."
+
+# ADR 0001 (R7): crate views miền chỉ phụ thuộc roodle-core/roodle-views-common
+# và thư viện view (askama). Bước assessment-api-views (P4, order 41): không
+# sqlx, không axum, không route/server. Dữ liệu đã được route map sẵn từ
+# service (assignment, gradebook, attendance, quiz).
+[dependencies]
+askama.workspace = true
+roodle-core.workspace = true

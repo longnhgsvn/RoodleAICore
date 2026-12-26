@@ -1,0 +1,16 @@
+[package]
+name = "roodle-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Kernel thuần của Roodle core LMS: newtype ID, Money/Currency, lỗi miền, RequestContext, Pagination, Capability/Scope."
+
+# Quy tắc ADR 0001 (R1 + R3): kernel KHÔNG phụ thuộc crate nội bộ nào và KHÔNG
+# kéo axum/sqlx/askama/tokio/tower-http. Chỉ kiểu dữ liệu thuần + serde/chrono.
+# Test `tests/purity.rs` và `scripts/check-core-deps.sh` thi hành quy tắc này.
+[dependencies]
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uuid = { workspace = true, features = ["serde"] }

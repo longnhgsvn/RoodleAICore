@@ -1,0 +1,24 @@
+[package]
+name = "roodle-course"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Miền khóa học core LMS: model thuần, repo nhận transaction, service sở hữu transaction + outbox."
+
+# Quy tắc ADR 0001: crate miền chỉ phụ thuộc nội bộ `roodle-core`; được dùng
+# `sqlx` ở tầng application (service/repo), không kéo axum/askama/tower-http.
+# `model` là domain thuần, không dùng sqlx. Không có trait `Repository<T>`:
+# repo là hàm nhận `&mut PgConnection` (từ transaction của service), chỉ dùng
+# trait port cho thành phần có nhiều implementation thật (BlobStore, Mailer,
+# PaymentGateway, AiProvider...).
+[dependencies]
+chrono.workspace = true
+roodle-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+roodle-db.workspace = true
+tokio.workspace = true

@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <p><a href="{{ course_url }}">← {{ course_title }}</a></p>
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ ui.t("ui.assessment.attendance") }}</p>
+      <h1>{{ course_title }}</h1>
+    </div>
+    <span class="badge">{{ sessions_count }} {{ ui.t("ui.attendance.session_unit") }} · {{ report_rate }}%</span>
+  </section>
+
+  <section class="panel">
+    <h2>{{ ui.t("ui.attendance.sessions") }}</h2>
+    {% if sessions.is_empty() %}
+      <p class="empty">{{ ui.t("ui.attendance.no_sessions") }}</p>
+    {% else %}
+      <ul class="list">
+        {% for s in sessions %}
+          <li>
+            <a href="{{ s.open_url }}">{{ s.title }}</a>
+            <span class="muted">{{ s.starts_label }} – {{ s.ends_label }}</span>
+            <span class="badge">{{ s.status_label }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>{{ ui.t("ui.attendance.participation") }}</h2>
+    <p class="meta">{{ recorded }} {{ ui.t("ui.attendance.record_unit") }} · {{ attended }} {{ ui.t("ui.attendance.attendance_unit") }}</p>
+    {% if summaries.is_empty() %}
+      <p class="empty">{{ ui.t("ui.attendance.no_data") }}</p>
+    {% else %}
+      <table>
+        <thead>
+          <tr><th scope="col">{{ ui.t("ui.attendance.student") }}</th><th scope="col">{{ ui.t("ui.attendance.present") }}</th><th scope="col">{{ ui.t("ui.attendance.absent") }}</th><th scope="col">{{ ui.t("ui.attendance.late") }}</th><th scope="col">{{ ui.t("ui.attendance.excused") }}</th><th scope="col">{{ ui.t("ui.attendance.recorded") }}</th><th scope="col">{{ ui.t("ui.attendance.rate") }}</th></tr>
+        </thead>
+        <tbody>
+          {% for s in summaries %}
+            <tr>
+              <td>{{ s.user_label }}</td>
+              <td>{{ s.present }}</td>
+              <td>{{ s.absent }}</td>
+              <td>{{ s.late }}</td>
+              <td>{{ s.excused }}</td>
+              <td>{{ s.recorded }} / {{ s.total_sessions }}</td>
+              <td>{{ s.rate }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+
+  {% if can_manage %}
+    <section class="panel">
+      <h2>{{ ui.t("ui.attendance.create_heading") }}</h2>
+      <form class="stack" method="post" action="{{ create_action }}">
+        {% include "partials/csrf_field.html" %}
+        <div>
+          <label for="session-title">{{ ui.t("ui.form.title") }}</label>
+          <input id="session-title" type="text" name="title" maxlength="200" required>
+        </div>
+        <div>
+          <label for="session-start">{{ ui.t("ui.attendance.start") }}</label>
+          <input id="session-start" type="text" name="starts_at" placeholder="2026-01-05T01:00:00Z" required>
+        </div>
+        <div>
+          <label for="session-end">{{ ui.t("ui.attendance.end") }}</label>
+          <input id="session-end" type="text" name="ends_at" placeholder="2026-01-05T02:30:00Z" required>
+        </div>
+        <div><button type="submit">{{ ui.t("ui.attendance.create_btn") }}</button></div>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

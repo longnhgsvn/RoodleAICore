@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <p><a href="/courses">← {{ ui.t("ui.course.catalog") }}</a></p>
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ course.code }}</p>
+      <h1>{{ course.title }}</h1>
+    </div>
+    <span class="badge badge-{{ course.status }}">{{ course.status_label }}</span>
+  </section>
+
+  <section class="panel">
+    {% if !course.summary.is_empty() %}<p>{{ course.summary }}</p>{% endif %}
+    <p class="meta">
+      {{ course.category_name }} · {{ course.start_label }} – {{ course.end_label }} · {{ course.created_label }}
+    </p>
+  </section>
+
+  <section class="head-row">
+    <div>
+      <h2>{{ ui.t("ui.course.content") }}</h2>
+      <span class="muted">{{ activity_count }} {{ ui.t("ui.course.activity_unit") }}</span>
+    </div>
+  </section>
+
+  {% if sections.is_empty() && ungrouped.is_empty() %}
+    <p class="empty">{{ ui.t("ui.course.no_content") }}</p>
+  {% endif %}
+
+  {% if !sections.is_empty() %}
+    <ul class="section-list">
+      {% for s in sections %}
+        <li class="panel">
+          <h3>{{ s.title }}{% if !s.visible %} <span class="hidden-flag">{{ ui.t("ui.common.hidden") }}</span>{% endif %}</h3>
+          {% if s.activities.is_empty() %}
+            <p class="muted">{{ ui.t("ui.course.section_empty") }}</p>
+          {% else %}
+            <ul class="activity-list">
+              {% for a in s.activities %}
+                <li>
+                  <span class="kind">{{ a.kind_label }}</span>
+                  <a href="{{ a.open_url }}">{{ a.title }}</a>
+                  {% if !a.visible %}<span class="hidden-flag">{{ ui.t("ui.common.hidden") }}</span>{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if !ungrouped.is_empty() %}
+    <section class="panel">
+      <h3>{{ ui.t("ui.course.ungrouped") }}</h3>
+      <ul class="activity-list">
+        {% for a in ungrouped %}
+          <li>
+            <span class="kind">{{ a.kind_label }}</span>
+            <a href="{{ a.open_url }}">{{ a.title }}</a>
+            {% if !a.visible %}<span class="hidden-flag">{{ ui.t("ui.common.hidden") }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if can_manage %}
+    <section class="panel">
+      <h2>{{ ui.t("ui.course.add_content") }}</h2>
+      <form class="stack" method="post" action="{{ create_action }}">
+        {% include "partials/csrf_field.html" %}
+        <div>
+          <label for="content-title">{{ ui.t("ui.form.title") }}</label>
+          <input id="content-title" type="text" name="title" maxlength="200" required>
+        </div>
+        <div>
+          <label for="content-kind">{{ ui.t("ui.form.content_type") }}</label>
+          <select id="content-kind" name="kind">
+            {% for opt in kind_options %}
+              <option value="{{ opt.value }}">{{ opt.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="content-body">{{ ui.t("ui.form.page_content") }}</label>
+          <textarea id="content-body" name="content"></textarea>
+        </div>
+        <div>
+          <label for="content-url">{{ ui.t("ui.form.url") }}</label>
+          <input id="content-url" type="url" name="url" placeholder="https://...">
+        </div>
+        <div>
+          <button type="submit">{{ ui.t("ui.form.add_content_btn") }}</button>
+        </div>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

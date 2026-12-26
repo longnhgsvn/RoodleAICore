@@ -1,0 +1,27 @@
+[package]
+name = "roodle-assessment"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Miền đánh giá core LMS: assignment, submission, rubric, chấm điểm, feedback, lịch sử điểm (schema roodle_*)."
+
+# ADR 0001 (R4): crate miền chỉ phụ thuộc nội bộ `roodle-core`; được dùng
+# `sqlx` ở tầng application (service/repo), không kéo axum/askama/tower-http.
+# Bảng dùng: roodle_assignment, roodle_submission, roodle_submission_file (0001);
+# roodle_rubric, roodle_rubric_criterion, roodle_rubric_level, roodle_rubric_grade,
+# roodle_feedback (migrations_core/0007_rubric_grading.sql).
+[dependencies]
+chrono.workspace = true
+roodle-core.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+roodle-db.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

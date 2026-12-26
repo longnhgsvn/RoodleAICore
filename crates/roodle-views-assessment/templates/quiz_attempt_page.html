@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <p><a href="{{ course_url }}">← {{ title }}</a></p>
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ ui.t("ui.quiz.attempt_eyebrow") }} · {{ ui.t("ui.quiz.attempt_word") }} {{ attempt_no }}</p>
+      <h1>{{ title }}</h1>
+    </div>
+    <span class="badge">{{ status_label }}</span>
+  </section>
+
+  <section class="panel">
+    <p class="meta">{{ ui.t("ui.quiz.started") }} {{ started_label }} · {{ ui.t("ui.quiz.submitted") }} {{ submitted_label }} · {{ ui.t("ui.quiz.score_word") }} {{ total_score_label }}</p>
+  </section>
+
+  <section class="panel">
+    <h2>{{ ui.t("ui.quiz.questions") }} ({{ questions.len() }})</h2>
+    {% if questions.is_empty() %}
+      <p class="empty">{{ ui.t("ui.quiz.attempt_no_questions") }}</p>
+    {% else %}
+      {% for q in questions %}
+        <div class="q">
+          <p class="q-prompt">{{ ui.t("ui.quiz.question_word") }} {{ q.slot }}: {{ q.prompt }}</p>
+          <p class="meta">{{ ui.t("ui.quiz.type") }} {{ q.qtype_label }}{% if !q.score_label.is_empty() %} · {{ ui.t("ui.quiz.score_word") }} {{ q.score_label }}{% endif %}</p>
+          {% if can_edit %}
+            <form class="stack" method="post" action="{{ save_base }}/{{ q.slot }}">
+              {% include "partials/csrf_field.html" %}
+              <div>
+                <label for="resp-{{ q.slot }}">{{ ui.t("ui.quiz.answer_json") }}</label>
+                <textarea id="resp-{{ q.slot }}" name="response">{{ q.response_text }}</textarea>
+              </div>
+              <div><button class="secondary" type="submit">{{ ui.t("ui.quiz.save_question") }} {{ q.slot }}</button></div>
+            </form>
+          {% else %}
+            <p class="meta">{{ ui.t("ui.quiz.answer_word") }} {{ q.response_text }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% endif %}
+  </section>
+
+  {% if can_edit %}
+    <section class="panel">
+      <form method="post" action="{{ submit_action }}">
+        {% include "partials/csrf_field.html" %}
+        <button type="submit">{{ ui.t("ui.common.submit") }}</button>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

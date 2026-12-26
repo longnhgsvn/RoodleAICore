@@ -1,0 +1,28 @@
+[package]
+name = "roodle-route-identity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Tầng route identity: extractor Axum AuthUser/RequestContext, CSRF guard và helper response problem+json."
+
+# ADR 0001: route identity được phụ thuộc core, http-common, domain identity.
+# Logic auth/session/CSRF/API token nằm ở `roodle-identity`; crate này chỉ là
+# adapter HTTP (Axum extractor/middleware + map lỗi sang problem+json).
+
+[dependencies]
+axum.workspace = true
+chrono.workspace = true
+roodle-core.workspace = true
+roodle-identity.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+hex.workspace = true
+roodle-db.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tower = { workspace = true, features = ["util"] }

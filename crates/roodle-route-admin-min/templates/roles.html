@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ ui.t("ui.admin.nav_roles") }} - {{ ui.t("ui.admin.minimal_admin") }}{% endblock %}
+{% block heading %}{{ ui.t("ui.admin.nav_roles") }}{% endblock %}
+
+{% block content %}
+<div class="card">
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">{{ ui.t("ui.admin.id") }}</th><th scope="col">{{ ui.t("ui.admin.shortname") }}</th><th scope="col">{{ ui.t("ui.admin.name") }}</th><th scope="col">{{ ui.t("ui.admin.archetype") }}</th><th scope="col">{{ ui.t("ui.admin.capabilities") }}</th></tr></thead>
+<tbody>
+{% for r in roles %}
+<tr><td>{{ r.id }}</td><td>{{ r.shortname }}</td><td>{{ r.name }}</td><td>{{ r.archetype }}</td><td>{{ r.capabilities }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<h2>{{ ui.t("ui.admin.create_role") }}</h2>
+<form method="post" action="/manage/roles">
+<input type="hidden" name="_csrf" value="{{ csrf }}">
+<label for="shortname">{{ ui.t("ui.admin.shortname") }}</label>
+<input id="shortname" name="shortname" required>
+<label for="name">{{ ui.t("ui.admin.name") }}</label>
+<input id="name" name="name" required>
+<label for="capabilities">{{ ui.t("ui.admin.capabilities_csv") }}</label>
+<input id="capabilities" name="capabilities" placeholder="course.read, course.create">
+<button type="submit">{{ ui.t("ui.common.create") }}</button>
+</form>
+</div>
+{% endblock %}

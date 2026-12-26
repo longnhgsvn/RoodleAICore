@@ -1,0 +1,13 @@
+[package]
+name = "roodle-views-engagement"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Struct Askama reference UI cho miền tương tác: notification, calendar (view-model thuần, không SQL)."
+
+# ADR 0001 (R7): crate views miền chỉ phụ thuộc roodle-core/roodle-views-common
+# và thư viện view (askama). Bước notification-calendar (P5, order 45): không
+# sqlx, không axum, không route/server.
+[dependencies]
+askama.workspace = true
+roodle-core.workspace = true

@@ -1,0 +1,21 @@
+[package]
+name = "roodle-reporting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Miền reporting của core LMS: audit log append-only, metrics Prometheus, health/ready (schema roodle_*)."
+
+# ADR 0001 (R4): crate miền chỉ phụ thuộc nội bộ `roodle-core`; KHÔNG kéo
+# axum/askama/tower-http. Middleware HTTP/route nằm ở `roodle-server`.
+[dependencies]
+chrono.workspace = true
+roodle-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+roodle-db.workspace = true

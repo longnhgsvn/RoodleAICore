@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ ui.t("ui.nav.calendar") }}</p>
+      <h1>{{ ui.t("ui.engagement.my_calendar") }}</h1>
+    </div>
+    <span class="muted">{{ events.len() }} {{ ui.t("ui.engagement.event_unit") }}</span>
+  </section>
+
+  {% if events.is_empty() %}
+    <p class="empty">{{ ui.t("ui.engagement.no_events") }}</p>
+  {% else %}
+    <section class="panel">
+      <ul class="list">
+        {% for ev in events %}
+          <li>
+            <div>
+              <span class="badge">#{{ ev.id }} · {{ ev.kind }} · {{ ev.visibility }}</span>
+              <strong>{{ ev.title }}</strong>
+              <div class="meta">{{ ev.time_label }}</div>
+              {% if !ev.description.is_empty() %}<div>{{ ev.description }}</div>{% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endblock %}

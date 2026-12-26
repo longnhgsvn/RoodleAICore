@@ -1,0 +1,85 @@
+# Roodle Core LMS - local Docker Compose stack.
+#
+# Usage:
+#   ./scripts/quickstart.sh init-env
+#   ./scripts/quickstart.sh up
+#   ./scripts/quickstart.sh seed
+#   ./scripts/quickstart.sh smoke
+#
+# Secrets come from .env (gitignored). Required variables:
+#   ROODLE_CORE_DB_PASSWORD, ROODLE_CORE_JWT_SECRET
+
+name: roodle-core
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: roodle_core
+      POSTGRES_USER: roodle
+      POSTGRES_PASSWORD: ${ROODLE_CORE_DB_PASSWORD:?set ROODLE_CORE_DB_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    volumes:
+      - roodle_core_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roodle -d roodle_core"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - roodle-core
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: roodle-core:1.0.0
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      BIND_ADDR: 0.0.0.0:8080
+      DATABASE_URL: postgresql://roodle:${ROODLE_CORE_DB_PASSWORD:?set ROODLE_CORE_DB_PASSWORD in .env}@postgres:5432/roodle_core
+      JWT_SECRET: ${ROODLE_CORE_JWT_SECRET:?set ROODLE_CORE_JWT_SECRET in .env}
+      AUTO_MIGRATE: "1"
+      DATABASE_MAX_CONNECTIONS: "20"
+      COOKIE_SECURE: "${ROODLE_CORE_COOKIE_SECURE:-0}"
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      SEED_TEACHER_PASSWORD: ${SEED_TEACHER_PASSWORD:-}
+      SEED_STUDENT_PASSWORD: ${SEED_STUDENT_PASSWORD:-}
+      RUST_LOG: roodle_core_server=info,sqlx=warn
+    ports:
+      - "${ROODLE_CORE_BIND_IP:-0.0.0.0}:${ROODLE_CORE_HTTP_PORT:-8080}:8080"
+    networks:
+      - roodle-core
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: roodle-core:1.0.0
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    entrypoint: ["/app/roodle-worker"]
+    environment:
+      DATABASE_URL: postgresql://roodle:${ROODLE_CORE_DB_PASSWORD:?set ROODLE_CORE_DB_PASSWORD in .env}@postgres:5432/roodle_core
+      AUTO_MIGRATE: "0"
+      DATABASE_MAX_CONNECTIONS: "5"
+      ROODLE_WORKER_CONCURRENCY: "4"
+      ROODLE_OUTBOX_DISPATCH: "0"
+      RUST_LOG: roodle_worker=info,sqlx=warn
+    networks:
+      - roodle-core
+
+volumes:
+  roodle_core_pgdata:
+    name: roodle_core_pgdata
+
+networks:
+  roodle-core:
+    name: roodle-core

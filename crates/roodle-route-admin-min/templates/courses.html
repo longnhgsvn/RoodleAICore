@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ ui.t("ui.admin.nav_courses") }} - {{ ui.t("ui.admin.minimal_admin") }}{% endblock %}
+{% block heading %}{{ ui.t("ui.admin.nav_courses") }}{% endblock %}
+
+{% block content %}
+<div class="card">
+<h2>{{ ui.t("ui.admin.categories") }}</h2>
+<ul>
+{% for c in categories %}
+<li>{{ c.id }} - {{ c.name }} ({{ c.slug }})</li>
+{% endfor %}
+</ul>
+</div>
+<div class="card">
+<h2>{{ ui.t("ui.admin.course_list") }}</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">{{ ui.t("ui.admin.id") }}</th><th scope="col">{{ ui.t("ui.admin.code") }}</th><th scope="col">{{ ui.t("ui.admin.name") }}</th><th scope="col">{{ ui.t("ui.admin.status") }}</th><th scope="col">{{ ui.t("ui.admin.version") }}</th></tr></thead>
+<tbody>
+{% for c in courses %}
+<tr><td>{{ c.id }}</td><td>{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.status }}</td><td>{{ c.version }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<h2>{{ ui.t("ui.admin.create_course") }}</h2>
+<form method="post" action="/manage/courses">
+<input type="hidden" name="_csrf" value="{{ csrf }}">
+<label for="category_id">{{ ui.t("ui.admin.existing_category") }}</label>
+<select id="category_id" name="category_id">
+<option value="">{{ ui.t("ui.admin.select_placeholder") }}</option>
+{% for c in categories %}
+<option value="{{ c.id }}">{{ c.name }}</option>
+{% endfor %}
+</select>
+<label for="new_category_name">{{ ui.t("ui.admin.or_new_category") }}</label>
+<input id="new_category_name" name="new_category_name">
+<label for="new_category_slug">{{ ui.t("ui.admin.new_category_slug") }}</label>
+<input id="new_category_slug" name="new_category_slug">
+<label for="code">{{ ui.t("ui.admin.course_code") }}</label>
+<input id="code" name="code" required>
+<label for="title">{{ ui.t("ui.form.title") }}</label>
+<input id="title" name="title" required>
+<label for="summary">{{ ui.t("ui.admin.short_description") }}</label>
+<input id="summary" name="summary">
+<button type="submit">{{ ui.t("ui.common.create") }}</button>
+</form>
+</div>
+{% endblock %}

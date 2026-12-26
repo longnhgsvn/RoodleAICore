@@ -1,0 +1,25 @@
+# Build output
+/target/
+**/target/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs, local data, backups, and generated reports
+logs/
+backups/
+storage/
+storage-preview/
+*.log
+*.dump
+reports/
+__pycache__/
+*.pyc
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp

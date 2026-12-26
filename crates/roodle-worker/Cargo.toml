@@ -1,0 +1,33 @@
+[package]
+name = "roodle-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Binary worker nền của core LMS Roodle: claim roodle_job bằng FOR UPDATE SKIP LOCKED, heartbeat lease, retry/backoff, dead-letter, graceful shutdown."
+
+[lib]
+name = "roodle_worker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "roodle-worker"
+path = "src/main.rs"
+
+# ADR 0001 (R8): không crate nào được phụ thuộc binary này; worker chỉ đọc/ghi
+# DB qua roodle_job và không mở HTTP server, không gọi `systemd-run`.
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+dotenvy.workspace = true
+roodle-core.workspace = true
+roodle-db.workspace = true
+roodle-engagement.workspace = true
+roodle-jobs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

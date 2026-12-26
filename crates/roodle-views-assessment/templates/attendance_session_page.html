@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <p><a href="{{ course_url }}">← {{ ui.t("ui.assessment.attendance") }} {{ course_title }}</a></p>
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ ui.t("ui.attendance.session_eyebrow") }} #{{ session_id }}</p>
+      <h1>{{ session_title }}</h1>
+    </div>
+    <span class="badge">{{ status_label }}</span>
+  </section>
+
+  <section class="panel">
+    <p class="meta">{{ starts_label }} – {{ ends_label }}</p>
+    {% if rows.is_empty() %}
+      <p class="empty">{{ ui.t("ui.attendance.no_students") }}</p>
+    {% else %}
+      <table>
+        <thead>
+          <tr><th scope="col">{{ ui.t("ui.attendance.student") }}</th><th scope="col">{{ ui.t("ui.attendance.status") }}</th><th scope="col">{{ ui.t("ui.attendance.notes") }}</th>{% if can_manage %}<th scope="col">{{ ui.t("ui.attendance.record") }}</th>{% endif %}</tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r.user_label }}</td>
+              <td>{{ r.status_label }}</td>
+              <td>{{ r.note }}</td>
+              {% if can_manage %}
+                <td>
+                  <form class="inline" method="post" action="{{ action_url }}">
+                    {% include "partials/csrf_field.html" %}
+                    <input type="hidden" name="user_id" value="{{ r.user_id }}">
+                    <select name="status" aria-label="{{ ui.t("ui.attendance.status") }}">
+                      <option value="present"{% if r.status == "present" %} selected{% endif %}>{{ ui.t("ui.attendance.present") }}</option>
+                      <option value="absent"{% if r.status == "absent" %} selected{% endif %}>{{ ui.t("ui.attendance.absent") }}</option>
+                      <option value="late"{% if r.status == "late" %} selected{% endif %}>{{ ui.t("ui.attendance.late") }}</option>
+                      <option value="excused"{% if r.status == "excused" %} selected{% endif %}>{{ ui.t("ui.attendance.excused") }}</option>
+                    </select>
+                    <input type="text" name="note" value="{{ r.note }}" placeholder="{{ ui.t("ui.attendance.notes") }}" aria-label="{{ ui.t("ui.attendance.notes") }}">
+                    <button class="secondary" type="submit">{% if r.has_record %}{{ ui.t("ui.common.update") }}{% else %}{{ ui.t("ui.attendance.record_btn") }}{% endif %}</button>
+                  </form>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+{% endblock %}

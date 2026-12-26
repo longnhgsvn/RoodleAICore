@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ ui.t("ui.admin.nav_org") }} - {{ ui.t("ui.admin.minimal_admin") }}{% endblock %}
+{% block heading %}{{ ui.t("ui.admin.nav_org") }}{% endblock %}
+
+{% block content %}
+<div class="card">
+<form method="post" action="/manage/org">
+<input type="hidden" name="_csrf" value="{{ csrf }}">
+<label for="slug">{{ ui.t("ui.admin.slug") }}</label>
+<input id="slug" name="slug" value="{{ slug }}">
+<label for="name">{{ ui.t("ui.admin.name") }}</label>
+<input id="name" name="name" value="{{ name }}">
+<label for="settings">{{ ui.t("ui.admin.settings_json") }}</label>
+<textarea id="settings" name="settings" rows="8">{{ settings }}</textarea>
+<button type="submit">{{ ui.t("ui.common.save") }}</button>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ ui.lang_code() }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ ui.t("ui.admin.minimal_admin") }}{% endblock %} · Roodle LMS</title>
+<style>
+:root { color-scheme: light; --ink: #0f172a; --muted: #475569; --line: #d7dee8; --bg: #f4f7fb; --card: #ffffff; --accent: #1d4ed8; --ok: #047857; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: var(--bg); color: var(--ink); line-height: 1.5; }
+main { max-width: 960px; margin: 0 auto; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip-link { position: absolute; left: -9999px; top: 0; padding: 8px 12px; background: var(--card); border: 1px solid var(--accent); border-radius: 8px; }
+.skip-link:focus { left: 8px; top: 8px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 8px; }
+nav a { display: inline-block; padding: 4px 2px; }
+nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
+nav.lang { gap: 8px; font-size: .85rem; }
+nav.lang a[aria-current="true"] { font-weight: 700; text-decoration: none; color: var(--ink); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 16px 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; border-bottom: 1px solid #e2e8f0; padding: 6px 8px; vertical-align: top; }
+input, textarea, select, button { font: inherit; padding: 6px 8px; margin: 4px 0; max-width: 100%; }
+input, textarea, select { width: 100%; }
+input[type=hidden] { width: auto; }
+button { width: auto; cursor: pointer; }
+label { display: block; font-weight: 600; margin-top: 8px; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.ok { color: var(--ok); }
+@media (max-width: 480px) {
+  body { padding: 12px; }
+  .card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">{{ ui.t("ui.chrome.skip_main") }}</a>
+<main id="main">
+<h1>{% block heading %}{% endblock %}</h1>
+<nav class="lang" aria-label="{{ ui.t("ui.chrome.language") }}">
+<a href="?lang=en"{% if ui.is_en() %} aria-current="true"{% endif %}>{{ ui.t("lang.en") }}</a>
+<a href="?lang=vi"{% if ui.is_vi() %} aria-current="true"{% endif %}>{{ ui.t("lang.vi") }}</a>
+</nav>
+<nav aria-label="{{ ui.t("ui.admin.nav_aria") }}">
+<a href="/manage"{% if active == "home" %} aria-current="page"{% endif %}>{{ ui.t("ui.admin.nav_overview") }}</a>
+<a href="/manage/org"{% if active == "org" %} aria-current="page"{% endif %}>{{ ui.t("ui.admin.nav_org") }}</a>
+<a href="/manage/users"{% if active == "users" %} aria-current="page"{% endif %}>{{ ui.t("ui.admin.nav_users") }}</a>
+<a href="/manage/roles"{% if active == "roles" %} aria-current="page"{% endif %}>{{ ui.t("ui.admin.nav_roles") }}</a>
+<a href="/manage/courses"{% if active == "courses" %} aria-current="page"{% endif %}>{{ ui.t("ui.admin.nav_courses") }}</a>
+<a href="/manage/settings"{% if active == "settings" %} aria-current="page"{% endif %}>{{ ui.t("ui.admin.nav_settings") }}</a>
+</nav>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ ui.t("ui.admin.minimal_admin") }}{% endblock %}
+{% block heading %}{{ ui.t("ui.admin.minimal_admin") }}{% endblock %}
+
+{% block content %}
+<div class="card">
+<h2>{{ org_name }} <small>({{ org_slug }})</small></h2>
+<ul>
+<li>{{ ui.t("ui.admin.users") }} {{ user_count }}</li>
+<li>{{ ui.t("ui.admin.roles") }} {{ role_count }}</li>
+<li>{{ ui.t("ui.admin.courses") }} {{ course_count }}</li>
+<li>{{ ui.t("ui.admin.settings") }} {{ setting_count }}</li>
+</ul>
+<p>{{ ui.t("ui.admin.home_scope") }}</p>
+</div>
+{% endblock %}

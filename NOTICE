@@ -1,0 +1,17 @@
+Roodle Core LMS
+===============
+
+Copyright (c) 2026 Roodle Core LMS contributors.
+
+This repository contains the MIT-licensed core of Roodle Core LMS: the Rust
+workspace in `crates/`, the clean `roodle_*` SQL schema in `migrations_core/`,
+and the project documentation and scripts.
+
+The core is released under the MIT License in `LICENSE`. It does not include
+Moodle-derived schema, GPL-licensed H5P/CKEditor assets, or any other
+GPL/AGPL code.
+
+Third-party Rust crates referenced by `Cargo.toml` / `Cargo.lock` remain under
+their own licenses. Direct dependencies are summarized in `THIRD_PARTY.md`.
+The complete dependency graph can be inspected with `cargo metadata` or
+`cargo deny check licenses`.

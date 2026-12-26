@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <p><a href="{{ course_url }}">← {{ course_title }}</a></p>
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ ui.t("ui.quiz.title") }}</p>
+      <h1>{{ title }}</h1>
+    </div>
+    <span class="badge">{{ ui.t("ui.quiz.title") }} #{{ activity_id }}</span>
+  </section>
+
+  <section class="panel">
+    <p class="meta">{{ ui.t("ui.quiz.time_limit") }} {{ time_limit_label }} · {{ ui.t("ui.quiz.max_attempts") }} {% if max_attempts == 0 %}{{ ui.t("ui.common.unlimited") }}{% else %}{{ max_attempts }}{% endif %} · {{ ui.t("ui.quiz.aggregation") }} {{ grading_method_label }}</p>
+  </section>
+
+  <section class="panel">
+    <h2>{{ ui.t("ui.quiz.questions") }} ({{ questions.len() }})</h2>
+    {% if questions.is_empty() %}
+      <p class="empty">{{ ui.t("ui.quiz.no_questions") }}</p>
+    {% else %}
+      {% for q in questions %}
+        <div class="q">
+          <p class="q-prompt">{{ ui.t("ui.quiz.question_word") }} {{ q.slot }}: {{ q.prompt }}</p>
+          <p class="meta">{{ ui.t("ui.quiz.type") }} {{ q.qtype_label }} · {{ ui.t("ui.quiz.question_short") }} #{{ q.question_id }}</p>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </section>
+
+  {% if can_attempt %}
+    <section class="panel">
+      <form method="post" action="{{ action_start }}">
+        {% include "partials/csrf_field.html" %}
+        <button type="submit">{{ ui.t("ui.quiz.start_attempt") }}</button>
+      </form>
+    </section>
+  {% endif %}
+{% endblock %}

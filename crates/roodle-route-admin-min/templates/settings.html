@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ ui.t("ui.admin.nav_settings") }} - {{ ui.t("ui.admin.minimal_admin") }}{% endblock %}
+{% block heading %}{{ ui.t("ui.admin.nav_settings") }}{% endblock %}
+
+{% block content %}
+<div class="card">
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">{{ ui.t("ui.admin.scope") }}</th><th scope="col">{{ ui.t("ui.admin.key") }}</th><th scope="col">{{ ui.t("ui.admin.value") }}</th></tr></thead>
+<tbody>
+{% for s in settings %}
+<tr><td>{{ s.scope }}</td><td>{{ s.key }}</td><td><pre>{{ s.value }}</pre></td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<h2>{{ ui.t("ui.admin.create_or_update_setting") }}</h2>
+<form method="post" action="/manage/settings">
+<input type="hidden" name="_csrf" value="{{ csrf }}">
+<label for="scope">{{ ui.t("ui.admin.scope") }}</label>
+<input id="scope" name="scope" placeholder="site" required>
+<label for="key">{{ ui.t("ui.admin.key") }}</label>
+<input id="key" name="key" placeholder="site_name" required>
+<label for="value">{{ ui.t("ui.admin.value_json") }}</label>
+<textarea id="value" name="value" rows="6">{"value": ""}</textarea>
+<button type="submit">{{ ui.t("ui.common.save") }}</button>
+</form>
+</div>
+{% endblock %}

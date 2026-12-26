@@ -1,0 +1,41 @@
+[package]
+name = "roodle-core-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "HTTP server for Roodle Core LMS: REST /api/v1 and Askama reference UI on the clean roodle_* schema."
+
+# Composition root for the core workspace: depends only on core crates
+# (kernel, domain, route, views, and roodle-db).
+
+[[bin]]
+name = "roodle-core-server"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+chrono.workspace = true
+dotenvy.workspace = true
+roodle-assessment.workspace = true
+roodle-core.workspace = true
+roodle-course.workspace = true
+roodle-db.workspace = true
+roodle-engagement.workspace = true
+roodle-identity.workspace = true
+roodle-reporting.workspace = true
+roodle-route-admin-min.workspace = true
+roodle-route-assessment.workspace = true
+roodle-route-course.workspace = true
+roodle-route-engagement.workspace = true
+roodle-route-identity.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+utoipa.workspace = true
+uuid.workspace = true

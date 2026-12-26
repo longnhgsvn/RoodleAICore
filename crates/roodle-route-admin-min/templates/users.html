@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ ui.t("ui.admin.nav_users") }} - {{ ui.t("ui.admin.minimal_admin") }}{% endblock %}
+{% block heading %}{{ ui.t("ui.admin.nav_users") }}{% endblock %}
+
+{% block content %}
+<div class="card">
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">{{ ui.t("ui.admin.id") }}</th><th scope="col">{{ ui.t("ui.admin.username") }}</th><th scope="col">{{ ui.t("ui.admin.email") }}</th><th scope="col">{{ ui.t("ui.admin.name") }}</th><th scope="col">{{ ui.t("ui.admin.status") }}</th></tr></thead>
+<tbody>
+{% for u in users %}
+<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.email }}</td><td>{{ u.display_name }}</td><td>{{ u.status }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<h2>{{ ui.t("ui.admin.create_user") }}</h2>
+<form method="post" action="/manage/users">
+<input type="hidden" name="_csrf" value="{{ csrf }}">
+<label for="username">{{ ui.t("ui.admin.username") }}</label>
+<input id="username" name="username" required>
+<label for="email">{{ ui.t("ui.admin.email") }}</label>
+<input id="email" name="email" type="email" required>
+<label for="display_name">{{ ui.t("ui.admin.display_name") }}</label>
+<input id="display_name" name="display_name" required>
+<label for="password">{{ ui.t("ui.admin.password_optional") }}</label>
+<input id="password" name="password" type="password">
+<label for="locale">{{ ui.t("ui.admin.locale") }}</label>
+<input id="locale" name="locale" placeholder="en">
+<label for="timezone">{{ ui.t("ui.admin.timezone") }}</label>
+<input id="timezone" name="timezone" placeholder="UTC">
+<button type="submit">{{ ui.t("ui.common.create") }}</button>
+</form>
+</div>
+{% endblock %}

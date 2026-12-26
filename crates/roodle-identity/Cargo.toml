@@ -1,0 +1,28 @@
+[package]
+name = "roodle-identity"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Miền identity của core LMS: org, user, role, session, auth, API token, CSRF, rate limit, audit."
+
+# ADR 0001 (R4): crate miền chỉ phụ thuộc nội bộ `roodle-core`; KHÔNG kéo
+# axum/axum-extra/askama/tower-http. Extractor HTTP nằm ở crate
+# `roodle-route-identity` (tầng route), còn logic auth/session/CSRF/API token
+# thuần hạ tầng DB nằm ở đây để service và route dùng chung.
+
+[dependencies]
+argon2.workspace = true
+chrono.workspace = true
+hex.workspace = true
+hmac.workspace = true
+rand.workspace = true
+roodle-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+roodle-db.workspace = true
+tokio.workspace = true

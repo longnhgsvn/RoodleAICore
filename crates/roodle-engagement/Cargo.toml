@@ -1,0 +1,24 @@
+[package]
+name = "roodle-engagement"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Miền tương tác core LMS: notification in-app, calendar event, mail port (queue + log không secret)."
+
+# ADR 0001 (R4): crate miền chỉ phụ thuộc nội bộ `roodle-core`; dùng `sqlx` ở
+# tầng service/repo, KHÔNG kéo axum/askama/tower-http.
+# Bảng dùng: roodle_notification, roodle_calendar_event (0001) +
+# roodle_mail_message, roodle_mail_log (migrations_core/0011_mail_queue.sql).
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+roodle-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+roodle-db.workspace = true

@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  {% if !notice.is_empty() %}<p class="flash ok" role="status">{{ notice }}</p>{% endif %}
+  {% if !error.is_empty() %}<p class="flash err" role="alert">{{ error }}</p>{% endif %}
+
+  <section class="head-row">
+    <div>
+      <p class="eyebrow">{{ ui.t("ui.nav.notifications") }}</p>
+      <h1>{{ ui.t("ui.engagement.my_notifications") }}</h1>
+    </div>
+    <span class="badge {% if unread_count > 0 %}unread{% endif %}">{{ unread_count }} {{ ui.t("ui.engagement.unread") }}</span>
+  </section>
+
+  {% if items.is_empty() %}
+    <p class="empty">{{ ui.t("ui.engagement.no_notifications") }}</p>
+  {% else %}
+    <section class="panel">
+      <ul class="list">
+        {% for item in items %}
+          <li>
+            <div>
+              <span class="badge">#{{ item.id }} · {{ item.kind }}</span>
+              {% if !item.is_read %}<span class="badge unread">{{ ui.t("ui.engagement.unread") }}</span>{% endif %}
+              <div>{{ item.payload_summary }}</div>
+              <div class="meta">{{ ui.t("ui.engagement.created") }} {{ item.created_label }}{% if !item.read_label.is_empty() %} · {{ ui.t("ui.engagement.read") }} {{ item.read_label }}{% endif %}</div>
+            </div>
+            {% if !item.is_read %}
+              <form class="inline" method="post" action="{{ item.action_read }}">
+                {% include "partials/csrf_field.html" %}
+                <button type="submit">{{ ui.t("ui.engagement.mark_read") }}</button>
+              </form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if unread_count > 0 %}
+    <form method="post" action="{{ action_read_all }}">
+      {% include "partials/csrf_field.html" %}
+      <button class="secondary" type="submit">{{ ui.t("ui.engagement.mark_all_read") }}</button>
+    </form>
+  {% endif %}
+{% endblock %}
